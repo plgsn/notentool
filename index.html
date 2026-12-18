@@ -81,6 +81,8 @@ input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px
 #bk button{min-height:34px;font-size:.8rem;padding:0 12px}
 .sum input{min-height:30px;padding:2px 6px;font-size:.85rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .sum input.zn{width:64px;text-align:center}.sum input.zb{width:180px}
+.opts.g3{display:grid;grid-template-columns:repeat(3,68px);gap:6px}
+.opts.g3 button{min-width:0;width:68px;min-height:54px}
 </style>
 </head>
 <body>
@@ -248,9 +250,9 @@ function placePk(td){const p=$('pk'),r=td.getBoundingClientRect();p.style.left='
   if(x<6){x=Math.max(6,Math.min(vw-w-6,r.left));y=r.bottom+6;if(y+h>vh-6)y=r.top-h-6}
   y=Math.max(6,Math.min(y,vh-h-6));p.style.left=(x+window.scrollX)+'px';p.style.top=(y+window.scrollY)+'px'}
 function closePk(){lockScroll(600);$('pk').hidden=true;if(cell)cell.classList.remove('sel');cell=null}
-function openPk(td){lockScroll(600);if(cell)cell.classList.remove('sel');cell=td;td.classList.add('sel');const k=kl(),st=k.schueler.find(s=>s.id===td.dataset.s);let o,t=deu(td.dataset.d);
-  if(td.dataset.l){const l=k.leistungen.find(x=>x.id===td.dataset.l);o=SC[l.skala].concat(['X']);t=l.name}else o=(k.modus==='note'?NOT:k.modus==='notet'?NT:k.modus==='punkte'?PUNKTE:SYM).concat(['X']);
-  $('pk').innerHTML='<p>'+esc(st.name)+' – '+esc(t)+'</p><div class="opts">'+o.map(v=>'<button data-v="'+esc(v)+'">'+esc(v)+'</button>').join('')+'</div><div class="row"><button class="second" data-v="">Eintrag löschen</button><button class="second" id="pkx">Schließen</button></div>';placePk(td)}
+function openPk(td){lockScroll(600);if(cell)cell.classList.remove('sel');cell=td;td.classList.add('sel');const k=kl(),st=k.schueler.find(s=>s.id===td.dataset.s);let o,t=deu(td.dataset.d),g3=false;
+  if(td.dataset.l){const l=k.leistungen.find(x=>x.id===td.dataset.l);o=SC[l.skala].concat(['X']);t=l.name;g3=l.skala==='note'}else{g3=k.modus==='note';o=(k.modus==='note'?NOT:k.modus==='notet'?NT:k.modus==='punkte'?PUNKTE:SYM).concat(['X'])}
+  $('pk').innerHTML='<p>'+esc(st.name)+' – '+esc(t)+'</p><div class="opts'+(g3?' g3':'')+'">'+o.map(v=>'<button data-v="'+esc(v)+'">'+esc(v)+'</button>').join('')+'</div><div class="row"><button class="second" data-v="">Eintrag löschen</button><button class="second" id="pkx">Schließen</button></div>';placePk(td)}
 $('pk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pkx')return closePk();
   if(b.dataset.v!==undefined&&cell){const k=kl(),id=cell.dataset.s+'|'+(cell.dataset.l||cell.dataset.d);if(b.dataset.v)k.eintraege[id]=b.dataset.v;else delete k.eintraege[id];cell.textContent=disp(b.dataset.v);persist();keepScroll(()=>{renderSum();renderTests();closePk()})}});
 
